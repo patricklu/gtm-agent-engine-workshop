@@ -16,7 +16,7 @@ __all__ = [
     "get_offering", "get_prospect_record", "update_prospect_info",
     "fetch_engagement_history", "fetch_account_details", "fetch_tech_stack",
     "get_profile_from_db", "save_profile_to_db",
-    "get_rep",
+    "get_rep", "select_prospect_fields",
 ]
 
 # Built prospect profiles are cached in memory (keyed by prospect_id) so repeat
@@ -34,6 +34,11 @@ def get_offering(offering_id):
 def get_prospect_record(prospect_id):
     "Return the source prospect record for prospect_id, or None if not found."
     return PROSPECTS.get(prospect_id)
+
+
+def select_prospect_fields(record, fields):
+    "Return only the requested fields present in a prospect record."
+    return {field: record[field] for field in fields if field in record}
 
 
 def get_rep(rep):
